@@ -1,0 +1,16 @@
+{
+  "name": "Lab 5 CUDA",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "../..",
+    "args": {"TORCH_INDEX": "https://download.pytorch.org/whl/cu128"}
+  },
+  "runArgs": ["--gpus", "all", "--shm-size=1g"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/lab5,type=bind",
+  "workspaceFolder": "/workspaces/lab5",
+  "customizations": {"vscode": {
+    "extensions": ["ms-python.python"],
+    "settings": {"python.defaultInterpreterPath": "/usr/local/bin/python"}
+  }},
+  "postCreateCommand": "python scripts/check_environment.py --device cuda"
+}

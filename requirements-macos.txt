@@ -1,0 +1,4 @@
+-r requirements-common.txt
+# Use Python 3.11. Intel Mac support is CPU-only and needs an older Torch wheel.
+torch==2.7.1; platform_machine == 'arm64'
+torch==2.2.2; platform_machine == 'x86_64'

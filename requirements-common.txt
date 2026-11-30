@@ -1,0 +1,7 @@
+# Pilot pins. Each result's metadata records the full installed package set.
+transformers==4.51.3
+huggingface-hub==0.30.2
+safetensors==0.5.3
+tokenizers==0.21.1
+numpy==1.26.4
+psutil==7.0.0
