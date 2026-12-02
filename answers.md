@@ -1,7 +1,7 @@
 # Lab 5 answers
 
 Name: Nathaniel Stoner
-Apple M5 Pro, 4 benchmark threads, ~4.3GiB avaliable, 3.11.9
+Apple M5 Pro, 4 benchmark threads, ~4.3GiB avaliable, Python 3.11.9. 
 No errors
 
 ## 1. Predictions
@@ -56,6 +56,7 @@ GPU batch size and observed range (min–max seconds):
 GPU batch size of 4: min = 1.0174, max = 1.0644
 
 1. Speedup calculations for batches 1 and 4; which benefits more?
+
 | | Batch size = 1 | Batch size = 4 |
 |---|---:|---:|
 | Tokens per batch | 32 | 128 |
@@ -77,7 +78,17 @@ Use one matrix and one model result, state a limitation and a condition under
 which your conclusion could change, and connect to CPU time = IC × CPI × cycle
 time. Explain why GHz alone is insufficient.
 
+The idea that GPUs are faster is provably not true for all of the tests that I ran. The GPU was the closest to the CPU for the model tests with a batch size of 4, reaching 91% of the CPU's speed, but it was still slower. I general though, the tool chosen should be best suited for the job, and small data sets will often be faster on a CPU rather than the GPU. This is best seen in the 64x64 matrix model case, where the GPU's complete time was around half a milisecond while the CPU completed the same workload in under a hundredth of a milisecond.
+
+
 ## Attached evidence
 
 List your summary CSVs, raw CSVs, metadata, and environment report. Identify any
 provided data you used. Do not include weights, caches, or the Python venv.
+
+The results used are taken from the following files, I didn't use any provided data:
+environment.json
+matmul-cpu.csv
+matmul-gpu.csv
+model-cpu.csv
+model-gpu.csv
