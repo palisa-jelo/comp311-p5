@@ -88,8 +88,4 @@ List your summary CSVs, raw CSVs, metadata, and environment report. Identify any
 provided data you used. Do not include weights, caches, or the Python venv.
 
 The results used are taken from the following files, I didn't use any provided data:
-environment.json
-matmul-cpu.csv
-matmul-gpu.csv
-model-cpu.csv
-model-gpu.csv
+environment.json, matmul-cpu.csv, matmul-gpu.csv, model-cpu.csv, model-gpu.csv
