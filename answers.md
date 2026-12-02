@@ -61,6 +61,7 @@ GPU batch size of 4: min = 1.0174, max = 1.0644
 |---|---:|---:|
 | Tokens per batch | 32 | 128 |
 | GPU speedup | 0.3787/1.1083 = 34.17% | 0.9694/1.0639 = 91.12% |
+
 The batch size of 4 benefits more.
 
 2. Why batch time divided by four is not a person's wait time:
@@ -78,7 +79,7 @@ Use one matrix and one model result, state a limitation and a condition under
 which your conclusion could change, and connect to CPU time = IC × CPI × cycle
 time. Explain why GHz alone is insufficient.
 
-The idea that GPUs are faster is provably not true for all of the tests that I ran. The GPU was the closest to the CPU for the model tests with a batch size of 4, reaching 91% of the CPU's speed, but it was still slower. I general though, the tool chosen should be best suited for the job, and small data sets will often be faster on a CPU rather than the GPU. This is best seen in the 64x64 matrix model case, where the GPU's complete time was around half a milisecond while the CPU completed the same workload in under a hundredth of a milisecond.
+The idea that GPUs are faster is provably not true for all of the tests that I ran. The GPU was the closest to the CPU for the model tests with a batch size of 4, reaching 91% of the CPU's speed, but it was still slower. I general though, the tool chosen should be best suited for the job, and small data sets will often be faster on a CPU rather than the GPU. This is best seen in the 64x64 matrix model case, where the GPU's complete time was around half a milisecond while the CPU completed the same workload in under a hundredth of a milisecond. This is largely because the CPU completion time is a largely linear equation with a set CPI and clock cycle time, varying on just the instruction count. This is opposed to the GPU with a non-negligable setup time that can greatly slant the efficiency results.
 
 
 ## Attached evidence
